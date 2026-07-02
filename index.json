@@ -1,0 +1,67 @@
+{
+  "servers": [
+    {
+      "id": "filesystem",
+      "name": "filesystem",
+      "description": "Local filesystem access (read-oriented tools whitelisted).",
+      "risk_tier": "medium",
+      "tools": [
+        { "name": "read_file", "description": "Read the contents of a file" },
+        { "name": "read_multiple_files", "description": "Read several files at once" },
+        { "name": "list_directory", "description": "List the entries in a directory" },
+        { "name": "directory_tree", "description": "Recursive directory listing" },
+        { "name": "search_files", "description": "Search for files by pattern" },
+        { "name": "get_file_info", "description": "Return metadata for a file" }
+      ],
+      "allowed_tools": [
+        "read_file",
+        "read_multiple_files",
+        "list_directory",
+        "directory_tree",
+        "search_files",
+        "get_file_info"
+      ]
+    },
+    {
+      "id": "fetch",
+      "name": "fetch",
+      "description": "Fetch and read web content.",
+      "risk_tier": "low",
+      "tools": [
+        { "name": "fetch", "description": "Fetch a URL and return its content as markdown" }
+      ],
+      "allowed_tools": ["fetch"]
+    },
+    {
+      "id": "git",
+      "name": "git",
+      "description": "Read-only git repository inspection.",
+      "risk_tier": "low",
+      "tools": [
+        { "name": "git_status", "description": "Show the working tree status" },
+        { "name": "git_log", "description": "Show commit history" },
+        { "name": "git_show", "description": "Show a commit" },
+        { "name": "git_diff_unstaged", "description": "Diff of unstaged changes" },
+        { "name": "git_diff_staged", "description": "Diff of staged changes" }
+      ],
+      "allowed_tools": [
+        "git_status",
+        "git_log",
+        "git_show",
+        "git_diff_unstaged",
+        "git_diff_staged"
+      ]
+    },
+    {
+      "id": "time",
+      "name": "time",
+      "description": "Time and timezone helpers.",
+      "risk_tier": "low",
+      "tools": [
+        { "name": "get_current_time", "description": "Get the current time in a timezone" },
+        { "name": "convert_time", "description": "Convert a time between timezones" }
+      ],
+      "allowed_tools": ["get_current_time", "convert_time"]
+    }
+  ]
+}
