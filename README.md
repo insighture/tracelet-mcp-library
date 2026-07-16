@@ -19,10 +19,21 @@ dashboard and clicks **Approve & whitelist** to create it as an approved
       "name": "filesystem",
       "description": "Local filesystem access (read-oriented tools whitelisted).",
       "risk_tier": "medium",
+      "transport": "stdio",
       "tools": [
         { "name": "read_file", "description": "Read the contents of a file" }
       ],
       "allowed_tools": ["read_file"]
+    },
+    {
+      "id": "github",
+      "name": "github",
+      "description": "Example remote entry — http/sse servers carry a url.",
+      "risk_tier": "medium",
+      "transport": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "tools": [{ "name": "create_issue" }],
+      "allowed_tools": ["create_issue"]
     }
   ]
 }
@@ -32,6 +43,12 @@ dashboard and clicks **Approve & whitelist** to create it as an approved
 - `name` — the MCP server name as it appears in developers' IDE configs.
 - `description` — shown on the review card.
 - `risk_tier` — `low` | `medium` | `high` | `unknown`.
+- `transport` — optional; `stdio` | `http` | `sse`. `stdio` entries carry no `url`.
+- `url` — optional; the http/sse endpoint. Prefilled (editable) in the approve
+  drawer and pinned as `mcp_servers.transport_url` on approve — agents then
+  verify the IDE config's URL for the server name against the pin
+  (`mcp_url_mismatch` finding on divergence). Omit for stdio entries — they
+  keep name-only matching.
 - `tools` — full known tool list (display).
 - `allowed_tools` — the subset enforced once approved (subset of `tools[].name`).
 
