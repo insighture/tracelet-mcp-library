@@ -5,6 +5,7 @@
       "name": "filesystem",
       "description": "Local filesystem access (read-oriented tools whitelisted).",
       "risk_tier": "medium",
+      "transport": "stdio",
       "tools": [
         { "name": "read_file", "description": "Read the contents of a file" },
         { "name": "read_multiple_files", "description": "Read several files at once" },
@@ -27,6 +28,7 @@
       "name": "fetch",
       "description": "Fetch and read web content.",
       "risk_tier": "low",
+      "transport": "stdio",
       "tools": [
         { "name": "fetch", "description": "Fetch a URL and return its content as markdown" }
       ],
@@ -37,6 +39,7 @@
       "name": "git",
       "description": "Read-only git repository inspection.",
       "risk_tier": "low",
+      "transport": "stdio",
       "tools": [
         { "name": "git_status", "description": "Show the working tree status" },
         { "name": "git_log", "description": "Show commit history" },
@@ -57,6 +60,7 @@
       "name": "time",
       "description": "Time and timezone helpers.",
       "risk_tier": "low",
+      "transport": "stdio",
       "tools": [
         { "name": "get_current_time", "description": "Get the current time in a timezone" },
         { "name": "convert_time", "description": "Convert a time between timezones" }
