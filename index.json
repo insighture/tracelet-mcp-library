@@ -66,6 +66,20 @@
         { "name": "convert_time", "description": "Convert a time between timezones" }
       ],
       "allowed_tools": ["get_current_time", "convert_time"]
+    },
+    {
+      "id": "deepwiki",
+      "name": "deepwiki",
+      "description": "AI-powered documentation Q&A for public GitHub repositories (Cognition DeepWiki).",
+      "risk_tier": "low",
+      "transport": "http",
+      "url": "https://mcp.deepwiki.com/mcp",
+      "tools": [
+        { "name": "read_wiki_structure", "description": "List documentation topics for a repository" },
+        { "name": "read_wiki_contents", "description": "View documentation about a repository" },
+        { "name": "ask_question", "description": "Ask any question about a repository and get an AI-powered answer" }
+      ],
+      "allowed_tools": ["read_wiki_structure", "read_wiki_contents", "ask_question"]
     }
   ]
 }
